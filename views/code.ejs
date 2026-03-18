@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+      <meta charset="UTF-8">
+      <title>CRUD Task</title>
+      <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+      <div class="container">
+            <div class="card">
+                  <h2>Select The Options</h2>
+                  <hr><br>
+
+                  <!-- Add Task Form -->
+                  <form action="/add" method="POST" class="btn">
+                        <input type="text" name="task" placeholder="Enter task..." required>
+                        <button class="btn1">Add Task</button>
+                  </form>
+
+                  <!-- Task List -->
+                  <ul>
+                        <% tasks.forEach((t, i)=> { %>
+                              <li>
+                                    <%= t %>
+
+                                          <!-- Delete Button -->
+                                          <form action="/delete/<%= i %>?_method=DELETE" method="POST">
+                                                <button class="btn2">Delete</button>
+                                          </form>
+                              </li>
+                              <% }) %>
+                  </ul>
+
+            </div>
+      </div>
+</body>
+
+</html>

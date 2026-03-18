@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Document</title>
+      <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+      <div class="container">
+            <div class="card">
+                  <h2>Select The Option</h2>
+                  <form action="/add" method="post" class="btn">
+                        <input type="text" placeholder="enter your Task!...." name="task" required>
+                        <button class="btn1">Add task</button>
+                  </form>
+
+                  <ul>
+                        <%tasks.forEach((task,id)=>{%>
+                              <li>
+                                    <%=task%>
+
+                                          <form action="/delete/<%=id%>?_method=DELETE" method="post">
+                                                <button class="btn2">Delete Task</button>
+                                          </form>
+                              </li>
+                              <%})%>
+                  </ul>
+            </div>
+      </div>
+</body>
+
+</html>
